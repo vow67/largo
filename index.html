@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>KG — Industrial Fluid Soap | LABSA · SLES · Caustic</title>
+    <title>KG Industries — Debremarkose, Ethiopia | Industrial Fluid Soap</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -278,6 +278,7 @@
         }
         .hero-content .owner-tag {
             display: flex;
+            flex-wrap: wrap;
             align-items: center;
             gap: 12px;
             font-size: 0.8rem;
@@ -293,6 +294,18 @@
         .hero-content .owner-tag .name {
             color: var(--gold-light);
             font-weight: 600;
+        }
+        .hero-content .location-tag {
+            display: inline-block;
+            background: rgba(212, 168, 75, 0.15);
+            border: 1px solid rgba(212, 168, 75, 0.2);
+            border-radius: 100px;
+            padding: 4px 16px;
+            font-size: 0.75rem;
+            color: var(--gold-light);
+            margin-bottom: 16px;
+            font-weight: 600;
+            letter-spacing: 0.02em;
         }
         .hero h1 {
             font-size: clamp(2.6rem, 5.5vw, 4.2rem);
@@ -557,9 +570,70 @@
             color: var(--gray-600);
         }
 
+        /* ───────────── LOCAL DISTRIBUTION ───────────── */
+        .local {
+            background: var(--gray-100);
+        }
+        .local .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        .local-content .section-title {
+            margin-bottom: 16px;
+        }
+        .local-content p {
+            color: var(--gray-600);
+            margin-bottom: 16px;
+        }
+        .local-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 16px;
+        }
+        .local-badges span {
+            background: var(--white);
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--primary);
+            border: 1px solid var(--gray-200);
+        }
+        .local-image {
+            background: var(--primary);
+            border-radius: var(--radius);
+            padding: 40px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.4);
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .local-image .icon {
+            font-size: 3.6rem;
+            color: var(--gold);
+            opacity: 0.4;
+            margin-bottom: 12px;
+        }
+        .local-image h3 {
+            color: var(--white);
+            font-weight: 700;
+            font-size: 1.4rem;
+            margin-bottom: 4px;
+        }
+        .local-image p {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
         /* ───────────── APPLICATIONS (SHOWCASE) ───────────── */
         .applications {
-            background: var(--gray-100);
+            background: var(--white);
         }
         .app-grid {
             display: grid;
@@ -569,7 +643,7 @@
         }
         .app-item {
             padding: 32px 24px;
-            background: var(--white);
+            background: var(--gray-50);
             border-radius: var(--radius);
             border: 1px solid var(--gray-200);
             text-align: center;
@@ -595,7 +669,7 @@
 
         /* ───────────── TESTIMONIALS ───────────── */
         .testimonials {
-            background: var(--white);
+            background: var(--gray-100);
         }
         .testi-grid {
             display: grid;
@@ -604,7 +678,7 @@
             margin-top: 48px;
         }
         .testi-card {
-            background: var(--gray-50);
+            background: var(--white);
             padding: 28px;
             border-radius: var(--radius);
             border: 1px solid var(--gray-200);
@@ -632,6 +706,11 @@
             font-size: 0.8rem;
             color: var(--gray-600);
         }
+        .testi-card .location {
+            font-size: 0.75rem;
+            color: var(--gold);
+            margin-top: 4px;
+        }
 
         /* ───────────── CTA ───────────── */
         .cta-section {
@@ -656,6 +735,30 @@
         .cta-section .btn:hover {
             background: var(--gold-light);
             transform: translateY(-2px);
+        }
+        .cta-section .contact-details {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 24px;
+            margin-top: 24px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px 30px;
+            border-radius: var(--radius);
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .cta-section .contact-details span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+        .cta-section .contact-details i {
+            color: var(--gold);
         }
 
         /* ───────────── FOOTER ───────────── */
@@ -691,6 +794,11 @@
         .footer-brand .owners-credit {
             font-size: 0.8rem;
             color: var(--gold-light);
+            margin-top: 8px;
+        }
+        .footer-brand .address {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.4);
             margin-top: 8px;
         }
         .footer-links {
@@ -759,6 +867,13 @@
                 grid-template-columns: 1fr 1fr;
                 text-align: left;
             }
+            .local .container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .local-badges {
+                justify-content: center;
+            }
             .app-grid {
                 grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
             }
@@ -826,6 +941,10 @@
             .footer-links ul a {
                 justify-content: center;
             }
+            .cta-section .contact-details {
+                flex-direction: column;
+                align-items: center;
+            }
         }
 
         @media (max-width: 480px) {
@@ -836,6 +955,10 @@
                 flex-wrap: wrap;
                 gap: 20px;
                 justify-content: center;
+            }
+            .local-badges span {
+                font-size: 0.7rem;
+                padding: 4px 12px;
             }
         }
     </style>
@@ -852,7 +975,7 @@
                 <li><a href="#ingredients">Ingredients</a></li>
                 <li><a href="#formulation">Formulation</a></li>
                 <li><a href="#owners">Team</a></li>
-                <li><a href="#applications">Applications</a></li>
+                <li><a href="#local">Location</a></li>
                 <li><a href="#cta" class="nav-cta">Contact KG</a></li>
             </ul>
             <button class="hamburger" id="hamburger" aria-label="Menu">
@@ -865,6 +988,9 @@
     <section class="hero" id="home">
         <div class="container">
             <div class="hero-content">
+                <div class="location-tag">
+                    <i class="fas fa-map-pin"></i> Debremarkose, Ethiopia
+                </div>
                 <div class="owner-tag">
                     <span><i class="fas fa-crown" style="color: var(--gold);"></i> KG Industries</span>
                     <span class="divider"></span>
@@ -879,8 +1005,8 @@
                 </h1>
                 <p>
                     High-performance liquid detergent formulated with anionic surfactants,
-                    viscosity builders, and pH stabilizers. Ideal for bulk manufacturing,
-                    commercial kitchens, and industrial hygiene.
+                    viscosity builders, and pH stabilizers. Proudly manufactured and distributed
+                    from Debremarkose, Ethiopia.
                 </p>
                 <div class="hero-actions">
                     <a href="#cta" class="btn btn-gold">
@@ -994,6 +1120,39 @@
         </div>
     </section>
 
+    <!-- ═══════════ LOCAL DISTRIBUTION (DEBREMARKOSE) ═══════════ -->
+    <section class="local" id="local">
+        <div class="container">
+            <div class="local-content">
+                <span class="label-badge"><i class="fas fa-map-marker-alt"></i> Our base</span>
+                <h2 class="section-title">Serving Debremarkose <br />&amp; beyond</h2>
+                <p>
+                    <strong>KG Industries</strong> is headquartered in Debremarkose, Ethiopia — a strategic hub for chemical
+                    distribution in the region. We are committed to supplying high-quality fluid soap formulations to local
+                    manufacturers, commercial kitchens, and institutional buyers.
+                </p>
+                <p>
+                    Our proximity to major transport routes allows us to deliver consistently and cost-effectively across
+                    the country. We take pride in being a trusted partner for <strong>Debremarkose Chemical Distribution</strong>
+                    and other regional distributors.
+                </p>
+                <div class="local-badges">
+                    <span><i class="fas fa-check-circle" style="color: var(--gold);"></i> Local manufacturing</span>
+                    <span><i class="fas fa-truck"></i> Fast delivery</span>
+                    <span><i class="fas fa-handshake"></i> Trusted by Debremarkose Chemical Distribution</span>
+                </div>
+            </div>
+            <div class="local-image">
+                <div class="icon"><i class="fas fa-warehouse"></i></div>
+                <h3>Debremarkose, Ethiopia</h3>
+                <p>Headquarters &amp; Distribution Center</p>
+                <p style="font-size: 0.85rem; margin-top: 8px; color: rgba(255,255,255,0.3);">
+                    <i class="fas fa-map-pin"></i> Serving the local chemical industry
+                </p>
+            </div>
+        </div>
+    </section>
+
     <!-- ═══════════ OWNERS / TEAM ═══════════ -->
     <section class="owners" id="owners">
         <div class="container">
@@ -1018,7 +1177,7 @@
                     <p><i class="fas fa-envelope" style="color: var(--gold); margin-right:6px;"></i> medhanit@kgindustries.com</p>
                 </div>
             </div>
-            <div style="text-align:center; margin-top: 24px; padding: 20px; background: var(--gray-50); border-radius: var(--radius); border: 1px solid var(--gray-200); max-width: 500px; margin-left: auto; margin-right: auto;">
+            <div style="text-align:center; margin-top: 24px; padding: 20px; background: var(--gray-50); border-radius: var(--radius); border: 1px solid var(--gray-200); max-width: 600px; margin-left: auto; margin-right: auto;">
                 <p style="font-size: 0.9rem; color: var(--gray-600);">
                     <i class="fas fa-phone-alt" style="color: var(--gold);"></i>
                     <strong style="color: var(--primary);">+251 967 859 515</strong>
@@ -1029,6 +1188,10 @@
                 <p style="font-size: 0.85rem; color: var(--gray-600); margin-top: 4px;">
                     <i class="fas fa-envelope" style="color: var(--gold);"></i>
                     kalkidangetaneh28@gmail.com
+                </p>
+                <p style="font-size: 0.85rem; color: var(--gray-600); margin-top: 4px;">
+                    <i class="fas fa-map-pin" style="color: var(--gold);"></i>
+                    Debremarkose, Ethiopia
                 </p>
             </div>
         </div>
@@ -1077,31 +1240,34 @@
         </div>
     </section>
 
-    <!-- ═══════════ TESTIMONIALS ═══════════ -->
+    <!-- ═══════════ TESTIMONIALS (with Debremarkose focus) ═══════════ -->
     <section class="testimonials" id="testimonials">
         <div class="container">
             <div class="text-center">
-                <span class="label-badge">Client feedback</span>
-                <h2 class="section-title">Trusted by chemical <br />distributors</h2>
+                <span class="label-badge">Trusted locally</span>
+                <h2 class="section-title">What our partners in <br />Debremarkose say</h2>
+                <p class="section-sub mx-auto">We are proud to be a preferred supplier for chemical distributors and manufacturers in the region.</p>
             </div>
             <div class="testi-grid">
                 <div class="testi-card">
                     <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
-                    <blockquote>“The consistency from batch to batch is exceptional. Our clients love the viscosity and foam profile.”</blockquote>
-                    <div class="author">— Marco V., Procurement Manager</div>
-                    <div class="title">NeutraChem Distributors</div>
+                    <blockquote>“KG Industries delivers consistently high-quality soap base. Their LABSA/SLES blend is perfect for our local dishwash brand.”</blockquote>
+                    <div class="author">— Debremarkose Chemical Distribution</div>
+                    <div class="location"><i class="fas fa-map-pin"></i> Debremarkose, Ethiopia</div>
                 </div>
                 <div class="testi-card">
                     <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
-                    <blockquote>“We switched to this formulation and reduced our raw material costs by 12% without losing quality.”</blockquote>
+                    <blockquote>“Reliable supply, competitive pricing, and excellent technical support. We've been using their formulation for over two years.”</blockquote>
                     <div class="author">— Leila K., Plant Manager</div>
                     <div class="title">Apex Hygiene Solutions</div>
+                    <div class="location"><i class="fas fa-map-pin"></i> Debremarkose</div>
                 </div>
                 <div class="testi-card">
                     <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
-                    <blockquote>“Their technical team helped us dial in the perfect salt curve for our tropical climate. Highly responsive.”</blockquote>
+                    <blockquote>“Their team helped us adjust the viscosity for our tropical climate. Fast response and always professional.”</blockquote>
                     <div class="author">— Raj S., R&D Director</div>
                     <div class="title">PalmChem Industries</div>
+                    <div class="location"><i class="fas fa-map-pin"></i> Debremarkose</div>
                 </div>
             </div>
         </div>
@@ -1113,17 +1279,23 @@
             <span class="label-badge" style="background: rgba(212,168,75,0.15); color: var(--gold); border-color: rgba(212,168,75,0.2);">B2B Inquiry</span>
             <h2 class="section-title">Ready to scale your <br />fluid soap production?</h2>
             <p>Request a sample, get a spec sheet, or discuss custom formulation for your private label or bulk distribution needs.</p>
-            <div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; margin-bottom: 24px;">
+            <div class="contact-details">
+                <span><i class="fas fa-phone-alt"></i> +251 967 859 515</span>
+                <span><i class="fas fa-phone-alt"></i> +251 948 277 903</span>
+                <span><i class="fas fa-envelope"></i> kalkidangetaneh28@gmail.com</span>
+                <span><i class="fas fa-map-pin"></i> Debremarkose, Ethiopia</span>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; margin-top: 24px;">
                 <a href="tel:+251967859515" class="btn" style="background: var(--gold); color: var(--primary-dark);">
                     <i class="fas fa-phone-alt"></i> Call Kalkidan
                 </a>
                 <a href="tel:+251948277903" class="btn" style="background: rgba(255,255,255,0.1); color: var(--white); border: 1px solid rgba(255,255,255,0.2);">
                     <i class="fas fa-phone-alt"></i> Call Medhanit
                 </a>
+                <a href="mailto:kalkidangetaneh28@gmail.com" class="btn" style="background: var(--white); color: var(--primary-dark);">
+                    <i class="fas fa-envelope"></i> Email Us
+                </a>
             </div>
-            <a href="mailto:kalkidangetaneh28@gmail.com" class="btn" style="background: var(--white); color: var(--primary-dark);">
-                <i class="fas fa-envelope"></i> Email Us
-            </a>
         </div>
     </section>
 
@@ -1137,6 +1309,9 @@
                 <p>Industrial fluid soap concentrates. LABSA, SLES, caustic-based formulas for commercial cleaning.</p>
                 <div class="owners-credit">
                     <i class="fas fa-crown"></i> Kalkidan Getaneh &amp; Medhanit Sewmehon
+                </div>
+                <div class="address">
+                    <i class="fas fa-map-pin" style="color: var(--gold);"></i> Debremarkose, Ethiopia
                 </div>
             </div>
             <div class="footer-links">
@@ -1153,7 +1328,7 @@
                     <ul>
                         <li><a href="#formulation">Manufacturing</a></li>
                         <li><a href="#owners">Our team</a></li>
-                        <li><a href="#cta">Contact</a></li>
+                        <li><a href="#local">Location</a></li>
                     </ul>
                 </div>
                 <div>
@@ -1162,13 +1337,14 @@
                         <li><a href="tel:+251967859515"><i class="fas fa-phone"></i> 0967 859 515</a></li>
                         <li><a href="tel:+251948277903"><i class="fas fa-phone"></i> 0948 277 903</a></li>
                         <li><a href="mailto:kalkidangetaneh28@gmail.com"><i class="fas fa-envelope"></i> kalkidangetaneh28@gmail.com</a></li>
+                        <li><a href="#"><i class="fas fa-map-pin"></i> Debremarkose, Ethiopia</a></li>
                     </ul>
                 </div>
             </div>
         </div>
         <div class="container">
             <div class="footer-bottom">
-                &copy; 2026 KG Industries — Industrial Fluid Soap. Founded by Kalkidan Getaneh &amp; Medhanit Sewmehon.
+                &copy; 2026 KG Industries — Debremarkose, Ethiopia. Founded by Kalkidan Getaneh &amp; Medhanit Sewmehon.
             </div>
         </div>
     </footer>
