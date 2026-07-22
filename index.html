@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    
+    <!-- Link to external CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ================== NAVIGATION ================== -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-logo">
+                <a href="#home">MyPortfolio</a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ================== HOME / HERO SECTION ================== -->
+    <section id="home" class="hero">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <p class="hello">Hello, I'm</p>
+                <h1>Your Name Here</h1>
+                <p class="title">Web Developer | Designer | Problem Solver</p>
+                <p class="description">
+                    I create beautiful, responsive websites that help 
+                    businesses grow and make a difference online.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn btn-primary">Hire Me</a>
+                    <a href="#projects" class="btn btn-secondary">View Projects</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <!-- Replace with your image -->
+                <img src="images/profile.jpg" alt="Profile Photo" onerror="this.src='https://via.placeholder.com/400x400/4A90D9/FFFFFF?text=Your+Photo'">
+            </div>
+        </div>
+    </section>
+
+    <!-- ================== ABOUT SECTION ================== -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Who I Am</h3>
+                    <p>
+                        I'm a passionate web developer with a love for creating 
+                        clean, user-friendly websites. I specialize in front-end 
+                        development and have experience with HTML, CSS, JavaScript, 
+                        and modern frameworks.
+                    </p>
+                    <p>
+                        I believe in writing clean code and creating experiences 
+                        that users love. When I'm not coding, I enjoy learning 
+                        new technologies and contributing to open-source projects.
+                    </p>
+                    <div class="about-info">
+                        <div>
+                            <span>📧</span> your.email@example.com
+                        </div>
+                        <div>
+                            <span>📍</span> City, Country
+                        </div>
+                        <div>
+                            <span>📱</span> +251 912 345 678
+                        </div>
+                    </div>
+                </div>
+                <div class="about-stats">
+                    <div class="stat">
+                        <h4>2+</h4>
+                        <p>Years Experience</p>
+                    </div>
+                    <div class="stat">
+                        <h4>10+</h4>
+                        <p>Projects Completed</p>
+                    </div>
+                    <div class="stat">
+                        <h4>5+</h4>
+                        <p>Happy Clients</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================== SKILLS SECTION ================== -->
+    <section id="skills" class="skills">
+        <div class="container">
+            <h2 class="section-title">My Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-item">
+                    <div class="skill-info">
+                        <span>HTML</span>
+                        <span class="skill-percent">90%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress html" style="width: 90%"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-info">
+                        <span>CSS</span>
+                        <span class="skill-percent">85%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress css" style="width: 85%"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-info">
+                        <span>JavaScript</span>
+                        <span class="skill-percent">75%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress js" style="width: 75%"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-info">
+                        <span>React</span>
+                        <span class="skill-percent">60%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress react" style="width: 60%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================== PROJECTS SECTION ================== -->
+    <section id="projects" class="projects">
+        <div class="container">
+            <h2 class="section-title">My Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="images/project1.jpg" alt="Project 1" onerror="this.src='https://via.placeholder.com/300x200/4A90D9/FFFFFF?text=Project+1'">
+                    </div>
+                    <div class="project-content">
+                        <h3>Project Title 1</h3>
+                        <p>A brief description of the project. What problem did it solve?</p>
+                        <div class="project-tags">
+                            <span>HTML</span>
+                            <span>CSS</span>
+                            <span>JavaScript</span>
+                        </div>
+                        <a href="#" class="btn btn-small">View Project</a>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="images/project2.jpg" alt="Project 2" onerror="this.src='https://via.placeholder.com/300x200/4A90D9/FFFFFF?text=Project+2'">
+                    </div>
+                    <div class="project-content">
+                        <h3>Project Title 2</h3>
+                        <p>A brief description of the project. What problem did it solve?</p>
+                        <div class="project-tags">
+                            <span>React</span>
+                            <span>CSS</span>
+                            <span>API</span>
+                        </div>
+                        <a href="#" class="btn btn-small">View Project</a>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="images/project3.jpg" alt="Project 3" onerror="this.src='https://via.placeholder.com/300x200/4A90D9/FFFFFF?text=Project+3'">
+                    </div>
+                    <div class="project-content">
+                        <h3>Project Title 3</h3>
+                        <p>A brief description of the project. What problem did it solve?</p>
+                        <div class="project-tags">
+                            <span>Node.js</span>
+                            <span>MongoDB</span>
+                            <span>Express</span>
+                        </div>
+                        <a href="#" class="btn btn-small">View Project</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================== CONTACT SECTION ================== -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Let's Talk!</h3>
+                    <p>I'm always open to new opportunities, collaborations, or just a friendly chat. Feel free to reach out!</p>
+                    <div class="contact-details">
+                        <div>
+                            <span>📧</span> your.email@example.com
+                        </div>
+                        <div>
+                            <span>📱</span> +251 912 345 678
+                        </div>
+                        <div>
+                            <span>📍</span> City, Country
+                        </div>
+                    </div>
+                    <div class="social-links">
+                        <a href="#" target="_blank">🐦</a>
+                        <a href="#" target="_blank">📘</a>
+                        <a href="#" target="_blank">📸</a>
+                        <a href="#" target="_blank">💼</a>
+                    </div>
+                </div>
+                <form class="contact-form" id="contactForm" onsubmit="return validateForm()">
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" placeholder="Enter your name">
+                        <span class="error" id="nameError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" placeholder="Enter your email">
+                        <span class="error" id="emailError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" placeholder="Enter subject">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" rows="5" placeholder="Enter your message"></textarea>
+                        <span class="error" id="messageError"></span>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-submit">Send Message</button>
+                    <div id="formSuccess" class="form-success" style="display:none;">
+                        ✅ Message sent successfully!
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================== FOOTER ================== -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Your Name. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Link to external JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
