@@ -3,13 +3,21 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>KG Industries — Debremarkose, Ethiopia | Industrial Fluid Soap</title>
+    <title>KG Fluid Soap — Clean · Soft · Fresh</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=JetBrains+Mono:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <!-- Three.js -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@0.152.0/build/three.module.js"
+            }
+        }
+    </script>
     <style>
         /* ───────────── RESET & BASE ───────────── */
         *,
@@ -39,6 +47,25 @@
             --radius: 12px;
             --radius-sm: 6px;
             --transition: 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --bg-body: var(--gray-50);
+            --text-body: var(--gray-800);
+            --card-bg: var(--white);
+            --border-color: var(--gray-200);
+        }
+
+        [data-theme="dark"] {
+            --bg-body: #0f172a;
+            --text-body: #e2e8f0;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --gray-50: #1e293b;
+            --gray-100: #334155;
+            --gray-200: #475569;
+            --gray-600: #94a3b8;
+            --gray-800: #e2e8f0;
+            --white: #1e293b;
+            --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 12px 40px rgba(0, 0, 0, 0.4);
         }
 
         html {
@@ -47,9 +74,10 @@
 
         body {
             font-family: 'Inter', sans-serif;
-            background: var(--gray-50);
-            color: var(--gray-800);
+            background: var(--bg-body);
+            color: var(--text-body);
             line-height: 1.6;
+            transition: background 0.3s, color 0.3s;
         }
 
         .container {
@@ -118,14 +146,6 @@
             transform: translateY(-2px);
             box-shadow: 0 8px 28px rgba(13, 59, 79, 0.35);
         }
-        .btn-accent {
-            background: var(--accent);
-            color: var(--white);
-        }
-        .btn-accent:hover {
-            background: var(--accent-dim);
-            transform: translateY(-2px);
-        }
         .btn-gold {
             background: var(--gold);
             color: var(--primary-dark);
@@ -162,15 +182,21 @@
             box-shadow: 0 2px 24px rgba(0, 0, 0, 0.06);
             padding: 10px 0;
         }
+        [data-theme="dark"] .header.scrolled {
+            background: rgba(15, 23, 42, 0.94);
+        }
         .header .container {
             display: flex;
             align-items: center;
             justify-content: space-between;
         }
         .logo {
-            font-family: 'JetBrains Mono', monospace;
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+            font-family: 'Playfair Display', serif;
             font-weight: 700;
-            font-size: 1.6rem;
+            font-size: 1.8rem;
             letter-spacing: -0.02em;
             color: var(--white);
             transition: var(--transition);
@@ -178,16 +204,21 @@
         .logo .kg {
             color: var(--gold);
         }
-        .logo .suffix {
-            color: rgba(255, 255, 255, 0.4);
+        .logo .fluid {
+            font-size: 0.9rem;
             font-weight: 400;
-            font-size: 0.8rem;
             letter-spacing: 0.06em;
+            color: rgba(255, 255, 255, 0.5);
+            font-family: 'Inter', sans-serif;
+            text-transform: uppercase;
         }
         .header.scrolled .logo {
             color: var(--primary);
         }
-        .header.scrolled .logo .suffix {
+        [data-theme="dark"] .header.scrolled .logo {
+            color: var(--gold-light);
+        }
+        .header.scrolled .logo .fluid {
             color: var(--gray-600);
         }
         .nav-links {
@@ -208,8 +239,14 @@
         .header.scrolled .nav-links a {
             color: var(--gray-600);
         }
+        [data-theme="dark"] .header.scrolled .nav-links a {
+            color: var(--gray-600);
+        }
         .header.scrolled .nav-links a:hover {
             color: var(--primary);
+        }
+        [data-theme="dark"] .header.scrolled .nav-links a:hover {
+            color: var(--gold-light);
         }
         .nav-cta {
             background: var(--gold) !important;
@@ -220,6 +257,25 @@
         }
         .nav-cta:hover {
             background: var(--gold-light) !important;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+            padding: 4px 8px;
+        }
+        .header.scrolled .theme-toggle {
+            color: var(--gray-600);
+        }
+        [data-theme="dark"] .header.scrolled .theme-toggle {
+            color: var(--gold-light);
+        }
+        .theme-toggle:hover {
+            color: var(--gold);
         }
 
         /* Mobile */
@@ -242,6 +298,26 @@
         .header.scrolled .hamburger span {
             background: var(--gray-800);
         }
+        [data-theme="dark"] .header.scrolled .hamburger span {
+            background: var(--gray-200);
+        }
+
+        /* ───────────── 3D HERO BACKGROUND ───────────── */
+        #hero-3d-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        #hero-3d-bg canvas {
+            display: block;
+            width: 100% !important;
+            height: 100% !important;
+        }
 
         /* ───────────── HERO ───────────── */
         .hero {
@@ -253,17 +329,8 @@
             overflow: hidden;
             padding: 120px 0 80px;
         }
-        .hero::after {
-            content: 'KG';
-            position: absolute;
-            bottom: -8%;
-            right: -3%;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 26rem;
-            font-weight: 800;
-            color: rgba(255, 255, 255, 0.02);
-            pointer-events: none;
-            letter-spacing: -0.04em;
+        [data-theme="dark"] .hero {
+            background: linear-gradient(145deg, #020617 0%, #0f172a 40%, #1e293b 100%);
         }
         .hero .container {
             position: relative;
@@ -312,10 +379,18 @@
             font-weight: 800;
             line-height: 1.06;
             letter-spacing: -0.02em;
-            margin-bottom: 16px;
+            margin-bottom: 4px;
         }
         .hero h1 .highlight {
             color: var(--gold);
+        }
+        .hero .tagline {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.4rem;
+            color: var(--gold-light);
+            margin-bottom: 16px;
+            letter-spacing: 0.04em;
         }
         .hero p {
             font-size: 1.1rem;
@@ -353,60 +428,364 @@
             color: rgba(255, 255, 255, 0.4);
         }
 
-        /* Hero visual (chemical / beaker theme) */
+        /* Hero visual — product mockup with label */
         .hero-visual {
             display: flex;
             justify-content: center;
             align-items: center;
         }
-        .chem-display {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            border-radius: 40px;
-            padding: 40px 30px;
-            backdrop-filter: blur(4px);
+        .product-mockup {
             width: 100%;
             max-width: 420px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 40px;
+            padding: 30px 20px 40px;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
             box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
-        }
-        .chem-display .formula-line {
-            display: flex;
-            justify-content: space-between;
-            padding: 12px 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.85rem;
-            color: rgba(255, 255, 255, 0.6);
-        }
-        .chem-display .formula-line:last-child {
-            border-bottom: none;
-        }
-        .chem-display .formula-line .chem {
-            color: var(--gold-light);
-            font-weight: 600;
-        }
-        .chem-display .formula-line .pct {
-            color: rgba(255, 255, 255, 0.3);
-        }
-        .chem-display .formula-head {
-            font-size: 0.7rem;
-            text-transform: uppercase;
-            letter-spacing: 0.12em;
-            color: rgba(255, 255, 255, 0.25);
-            margin-bottom: 12px;
             text-align: center;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-            padding-bottom: 10px;
+        }
+        .bottle-container {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 3/4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .bottle-shape {
+            position: relative;
+            width: 65%;
+            height: 90%;
+            background: linear-gradient(145deg, rgba(255,255,255,0.1), rgba(255,255,255,0.02));
+            border-radius: 30% 30% 20% 20% / 40% 40% 15% 15%;
+            border: 1px solid rgba(255,255,255,0.08);
+            box-shadow: inset 0 -20px 40px rgba(0,0,0,0.2), 0 20px 50px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .bottle-shape .label {
+            width: 80%;
+            height: 75%;
+            background: rgba(255,255,255,0.92);
+            border-radius: 12px;
+            padding: 12px 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            backdrop-filter: blur(2px);
+            border: 1px solid rgba(255,255,255,0.3);
+            text-align: center;
+            color: #1a2a3a;
+        }
+        .label .brand {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 2.2rem;
+            letter-spacing: -0.02em;
+            color: #0d3b4f;
+            line-height: 0.9;
+        }
+        .label .brand span {
+            color: #d4a84b;
+        }
+        .label .product {
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: #0d3b4f;
+            margin-top: 2px;
+        }
+        .label .tagline {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 0.85rem;
+            color: #d4a84b;
+            letter-spacing: 0.04em;
+            margin: 2px 0;
+        }
+        .label .divider-line {
+            width: 60%;
+            height: 1px;
+            background: #d4a84b;
+            margin: 4px auto;
+        }
+        .label .features {
+            font-size: 0.6rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #0d3b4f;
+            line-height: 1.5;
+            margin-top: 2px;
+        }
+        .label .features .highlight {
+            color: #d4a84b;
+        }
+        .label .volume {
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: #0d3b4f;
+            margin-top: 2px;
+            letter-spacing: 0.06em;
+        }
+        .label .paraben {
+            font-size: 0.5rem;
+            font-weight: 700;
+            color: #00a3c4;
+            letter-spacing: 0.08em;
+            background: rgba(0,163,196,0.08);
+            padding: 2px 10px;
+            border-radius: 20px;
+            margin-top: 2px;
+        }
+        .bottle-cap {
+            position: absolute;
+            top: -4%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30%;
+            height: 8%;
+            background: linear-gradient(180deg, var(--gold-light), var(--gold));
+            border-radius: 20px 20px 4px 4px;
+            box-shadow: 0 -4px 12px rgba(0,0,0,0.2);
+        }
+        .bottle-cap::after {
+            content: '';
+            position: absolute;
+            top: 20%;
+            left: 20%;
+            width: 60%;
+            height: 30%;
+            background: rgba(255,255,255,0.15);
+            border-radius: 10px;
         }
 
-        /* ───────────── SECTION COMMON ───────────── */
+        /* ───────────── REVEAL ANIMATIONS ───────────── */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .reveal-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .reveal-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* ───────────── 3D BOTTLE SECTION ───────────── */
+        .bottle-3d-section {
+            background: var(--bg-body);
+            padding: 80px 0;
+            position: relative;
+        }
+        .bottle-3d-section .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        #bottle-3d-container {
+            width: 100%;
+            height: 400px;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: transparent;
+            position: relative;
+        }
+        #bottle-3d-container canvas {
+            display: block;
+            width: 100% !important;
+            height: 100% !important;
+        }
+
+        /* ───────────── CONFIGURATOR ───────────── */
+        .configurator {
+            background: var(--gray-100);
+            padding: 80px 0;
+        }
+        [data-theme="dark"] .configurator {
+            background: var(--gray-800);
+        }
+        .configurator .container {
+            max-width: 800px;
+        }
+        .slider-group {
+            margin: 24px 0;
+        }
+        .slider-group label {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 6px;
+        }
+        .slider-group input[type="range"] {
+            width: 100%;
+            height: 6px;
+            -webkit-appearance: none;
+            appearance: none;
+            background: var(--gray-200);
+            border-radius: 3px;
+            outline: none;
+            transition: background 0.3s;
+        }
+        .slider-group input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--gold);
+            cursor: pointer;
+            border: 2px solid var(--white);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        .slider-group .value {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--gold);
+            font-weight: 700;
+        }
+        .config-result {
+            background: var(--card-bg);
+            padding: 20px 24px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+            margin-top: 16px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+        }
+
+        /* ───────────── GALLERY WITH YOUR IMAGES ───────────── */
+        .gallery {
+            background: var(--card-bg);
+            padding: 80px 0;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+            margin-top: 48px;
+        }
+        .gallery-item {
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            display: flex;
+            flex-direction: column;
+        }
+        .gallery-item:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--gold);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+            background: var(--card-bg);
+            padding: 16px;
+            box-sizing: border-box;
+            object-fit: contain;
+            max-height: 400px;
+        }
+        .gallery-item .caption {
+            padding: 14px 16px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text-body);
+            background: var(--card-bg);
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* ───────────── OWNER PHOTO UPLOAD ───────────── */
+        .owner-card .avatar-wrapper {
+            position: relative;
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 16px;
+            border-radius: 50%;
+            border: 2px solid var(--gold);
+            overflow: hidden;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--gold);
+            font-family: 'JetBrains Mono', monospace;
+            cursor: pointer;
+        }
+        .owner-card .avatar-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .owner-card .avatar-wrapper .overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 30%;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition);
+        }
+        .owner-card .avatar-wrapper:hover .overlay {
+            opacity: 1;
+        }
+        .owner-card .avatar-wrapper .overlay i {
+            color: white;
+            font-size: 0.8rem;
+        }
+        .owner-card .avatar-wrapper input[type="file"] {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        /* ───────────── OTHER SECTIONS ───────────── */
         section {
             padding: 80px 0;
         }
-
-        /* ───────────── INGREDIENTS (FEATURES) ───────────── */
         .ingredients {
-            background: var(--white);
+            background: var(--card-bg);
         }
         .ingredients-grid {
             display: grid;
@@ -418,7 +797,7 @@
             background: var(--gray-50);
             padding: 28px 20px;
             border-radius: var(--radius);
-            border: 1px solid var(--gray-200);
+            border: 1px solid var(--border-color);
             transition: var(--transition);
             text-align: center;
         }
@@ -450,10 +829,11 @@
             color: var(--gray-600);
             line-height: 1.5;
         }
-
-        /* ───────────── FORMULATION / ABOUT ───────────── */
         .formulation {
             background: var(--gray-100);
+        }
+        [data-theme="dark"] .formulation {
+            background: var(--gray-800);
         }
         .formulation .container {
             display: grid;
@@ -488,23 +868,15 @@
             text-align: center;
             line-height: 2;
         }
-        .formulation-content .section-title {
-            margin-bottom: 16px;
-        }
-        .formulation-content p {
-            color: var(--gray-600);
-            margin-bottom: 16px;
-            font-size: 1rem;
-        }
         .formulation-content .tech-specs {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 12px 24px;
             margin-top: 24px;
-            background: var(--white);
+            background: var(--card-bg);
             padding: 20px 24px;
             border-radius: var(--radius);
-            border: 1px solid var(--gray-200);
+            border: 1px solid var(--border-color);
         }
         .formulation-content .tech-specs span {
             font-size: 0.85rem;
@@ -513,79 +885,14 @@
             color: var(--primary);
             font-family: 'JetBrains Mono', monospace;
         }
-
-        /* ───────────── OWNERS SECTION ───────────── */
-        .owners {
-            background: var(--white);
-        }
-        .owners-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 32px;
-            margin-top: 48px;
-        }
-        .owner-card {
-            background: var(--gray-50);
-            padding: 32px 24px;
-            border-radius: var(--radius);
-            border: 1px solid var(--gray-200);
-            text-align: center;
-            transition: var(--transition);
-        }
-        .owner-card:hover {
-            border-color: var(--gold);
-            box-shadow: var(--shadow-sm);
-            transform: translateY(-4px);
-        }
-        .owner-card .avatar {
-            width: 80px;
-            height: 80px;
-            border-radius: 50%;
-            background: var(--primary);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 16px;
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: var(--gold);
-            font-family: 'JetBrains Mono', monospace;
-            border: 2px solid var(--gold);
-        }
-        .owner-card h4 {
-            font-size: 1.15rem;
-            font-weight: 700;
-            color: var(--primary);
-        }
-        .owner-card .role {
-            font-size: 0.8rem;
-            color: var(--gold);
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-            margin-bottom: 6px;
-        }
-        .owner-card p {
-            font-size: 0.9rem;
-            color: var(--gray-600);
-        }
-
-        /* ───────────── LOCAL DISTRIBUTION ───────────── */
         .local {
-            background: var(--gray-100);
+            background: var(--card-bg);
         }
         .local .container {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 40px;
             align-items: center;
-        }
-        .local-content .section-title {
-            margin-bottom: 16px;
-        }
-        .local-content p {
-            color: var(--gray-600);
-            margin-bottom: 16px;
         }
         .local-badges {
             display: flex;
@@ -594,13 +901,13 @@
             margin-top: 16px;
         }
         .local-badges span {
-            background: var(--white);
+            background: var(--gray-50);
             padding: 6px 18px;
             border-radius: 50px;
             font-size: 0.8rem;
             font-weight: 600;
             color: var(--primary);
-            border: 1px solid var(--gray-200);
+            border: 1px solid var(--border-color);
         }
         .local-image {
             background: var(--primary);
@@ -630,10 +937,50 @@
         .local-image p {
             color: rgba(255, 255, 255, 0.5);
         }
-
-        /* ───────────── APPLICATIONS (SHOWCASE) ───────────── */
+        .owners {
+            background: var(--card-bg);
+        }
+        .owners-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 32px;
+            margin-top: 48px;
+        }
+        .owner-card {
+            background: var(--gray-50);
+            padding: 32px 24px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+            text-align: center;
+            transition: var(--transition);
+        }
+        .owner-card:hover {
+            border-color: var(--gold);
+            box-shadow: var(--shadow-sm);
+            transform: translateY(-4px);
+        }
+        .owner-card h4 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        .owner-card .role {
+            font-size: 0.8rem;
+            color: var(--gold);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-bottom: 6px;
+        }
+        .owner-card p {
+            font-size: 0.9rem;
+            color: var(--gray-600);
+        }
         .applications {
-            background: var(--white);
+            background: var(--gray-100);
+        }
+        [data-theme="dark"] .applications {
+            background: var(--gray-800);
         }
         .app-grid {
             display: grid;
@@ -643,9 +990,9 @@
         }
         .app-item {
             padding: 32px 24px;
-            background: var(--gray-50);
+            background: var(--card-bg);
             border-radius: var(--radius);
-            border: 1px solid var(--gray-200);
+            border: 1px solid var(--border-color);
             text-align: center;
             transition: var(--transition);
         }
@@ -666,10 +1013,8 @@
             font-size: 0.9rem;
             color: var(--gray-600);
         }
-
-        /* ───────────── TESTIMONIALS ───────────── */
         .testimonials {
-            background: var(--gray-100);
+            background: var(--card-bg);
         }
         .testi-grid {
             display: grid;
@@ -678,10 +1023,10 @@
             margin-top: 48px;
         }
         .testi-card {
-            background: var(--white);
+            background: var(--gray-50);
             padding: 28px;
             border-radius: var(--radius);
-            border: 1px solid var(--gray-200);
+            border: 1px solid var(--border-color);
             transition: var(--transition);
         }
         .testi-card:hover {
@@ -694,7 +1039,7 @@
         .testi-card blockquote {
             font-size: 0.95rem;
             line-height: 1.6;
-            color: var(--gray-800);
+            color: var(--text-body);
             font-style: italic;
             margin-bottom: 12px;
         }
@@ -711,13 +1056,14 @@
             color: var(--gold);
             margin-top: 4px;
         }
-
-        /* ───────────── CTA ───────────── */
         .cta-section {
             background: var(--primary-dark);
             color: var(--white);
             text-align: center;
             padding: 80px 0;
+        }
+        [data-theme="dark"] .cta-section {
+            background: #020617;
         }
         .cta-section .section-title {
             color: var(--white);
@@ -760,8 +1106,6 @@
         .cta-section .contact-details i {
             color: var(--gold);
         }
-
-        /* ───────────── FOOTER ───────────── */
         .footer {
             background: var(--gray-800);
             color: rgba(255, 255, 255, 0.5);
@@ -843,6 +1187,37 @@
             font-size: 0.8rem;
         }
 
+        /* ───────────── BACK TO TOP ───────────── */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--gold);
+            color: var(--primary-dark);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            border: none;
+            box-shadow: var(--shadow-md);
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 999;
+        }
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        .back-to-top:hover {
+            transform: translateY(-4px);
+            background: var(--gold-light);
+        }
+
         /* ───────────── RESPONSIVE ───────────── */
         @media (max-width: 1024px) {
             .hero .container {
@@ -877,6 +1252,16 @@
             .app-grid {
                 grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
             }
+            .bottle-3d-section .container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            #bottle-3d-container {
+                height: 300px;
+            }
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            }
         }
 
         @media (max-width: 768px) {
@@ -894,12 +1279,18 @@
                 transition: var(--transition);
                 align-items: flex-start;
             }
+            [data-theme="dark"] .nav-links {
+                background: var(--gray-800);
+            }
             .nav-links.open {
                 right: 0;
             }
             .nav-links a {
                 color: var(--gray-800) !important;
                 font-size: 1rem;
+            }
+            [data-theme="dark"] .nav-links a {
+                color: var(--gray-200) !important;
             }
             .nav-cta {
                 background: var(--gold) !important;
@@ -921,8 +1312,26 @@
             .hero h1 {
                 font-size: 2.2rem;
             }
-            .chem-display {
-                padding: 20px;
+            .product-mockup {
+                padding: 20px 10px 30px;
+            }
+            .bottle-shape .label {
+                padding: 8px 6px;
+            }
+            .label .brand {
+                font-size: 1.8rem;
+            }
+            .label .product {
+                font-size: 0.7rem;
+            }
+            .label .tagline {
+                font-size: 0.7rem;
+            }
+            .label .features {
+                font-size: 0.5rem;
+            }
+            .label .volume {
+                font-size: 0.75rem;
             }
             .formulation-content .tech-specs {
                 grid-template-columns: 1fr;
@@ -945,6 +1354,20 @@
                 flex-direction: column;
                 align-items: center;
             }
+            .back-to-top {
+                bottom: 20px;
+                right: 20px;
+                width: 44px;
+                height: 44px;
+                font-size: 1.2rem;
+            }
+            .gallery-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .gallery-item img {
+                max-height: 300px;
+                padding: 12px;
+            }
         }
 
         @media (max-width: 480px) {
@@ -960,6 +1383,16 @@
                 font-size: 0.7rem;
                 padding: 4px 12px;
             }
+            #bottle-3d-container {
+                height: 250px;
+            }
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            .gallery-item img {
+                max-height: 250px;
+                padding: 8px;
+            }
         }
     </style>
 </head>
@@ -969,23 +1402,31 @@
     <header class="header" id="header">
         <div class="container">
             <a href="#" class="logo">
-                <span class="kg">KG</span><span class="suffix">Industries</span>
+                <span class="kg">KG</span><span class="fluid">Fluid Soap</span>
             </a>
             <ul class="nav-links" id="navLinks">
                 <li><a href="#ingredients">Ingredients</a></li>
                 <li><a href="#formulation">Formulation</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#bottle3d">3D View</a></li>
+                <li><a href="#configurator">Configurator</a></li>
                 <li><a href="#owners">Team</a></li>
-                <li><a href="#local">Location</a></li>
-                <li><a href="#cta" class="nav-cta">Contact KG</a></li>
+                <li><a href="#cta" class="nav-cta">Contact</a></li>
             </ul>
-            <button class="hamburger" id="hamburger" aria-label="Menu">
-                <span></span><span></span><span></span>
-            </button>
+            <div style="display:flex;align-items:center;gap:12px;">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="hamburger" id="hamburger" aria-label="Menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
         </div>
     </header>
 
     <!-- ═══════════ HERO ═══════════ -->
     <section class="hero" id="home">
+        <div id="hero-3d-bg"></div>
         <div class="container">
             <div class="hero-content">
                 <div class="location-tag">
@@ -997,42 +1438,48 @@
                     <span>Founded by <span class="name">Kalkidan</span> &amp; <span class="name">Medhanit</span></span>
                 </div>
                 <span class="label-badge" style="color:var(--gold); background: rgba(212,168,75,0.12); border-color:rgba(212,168,75,0.2);">
-                    <i class="fas fa-flask" style="margin-right:6px;"></i> Technical Grade
+                    <i class="fas fa-tag" style="margin-right:6px;"></i> Clean · Soft · Fresh
                 </span>
                 <h1>
-                    Engineered Fluid Soap<br />
-                    <span class="highlight">LABSA · SLES · Caustic</span>
+                    <span class="highlight">KG</span> Fluid Soap
                 </h1>
+                <div class="tagline">Clean · Soft · Fresh</div>
                 <p>
-                    High-performance liquid detergent formulated with anionic surfactants,
-                    viscosity builders, and pH stabilizers. Proudly manufactured and distributed
-                    from Debremarkose, Ethiopia.
+                    Deep cleansing, gentle on hands, kills 99.9% of germs. Infused with refreshing fragrance,
+                    paraben-free, and available in 1L. Care for your hands, care for your health.
                 </p>
                 <div class="hero-actions">
                     <a href="#cta" class="btn btn-gold">
-                        <i class="fas fa-phone-alt"></i> Call Us
+                        <i class="fas fa-shopping-bag"></i> Order Now
                     </a>
                     <a href="#formulation" class="btn btn-outline">
                         <i class="fas fa-microscope"></i> View Specs
                     </a>
                 </div>
                 <div class="hero-stats">
-                    <div><span class="num">98%</span><span class="lbl">Active Matter</span></div>
-                    <div><span class="num">5.5-6.5</span><span class="lbl">pH Range</span></div>
-                    <div><span class="num">200+</span><span class="lbl">Tons / Month</span></div>
+                    <div><span class="num counter" data-target="99">0</span><span class="lbl">% Germ Kill</span></div>
+                    <div><span class="num counter" data-target="1">0</span><span class="lbl">Litre</span></div>
+                    <div><span class="num counter" data-target="100">0</span><span class="lbl">% Paraben Free</span></div>
                 </div>
             </div>
             <div class="hero-visual">
-                <div class="chem-display">
-                    <div class="formula-head"><i class="fas fa-vial" style="margin-right:8px;"></i> TYPICAL FORMULATION</div>
-                    <div class="formula-line"><span class="chem">LABSA</span><span class="pct">8 – 12%</span></div>
-                    <div class="formula-line"><span class="chem">SLES (70%)</span><span class="pct">6 – 10%</span></div>
-                    <div class="formula-line"><span class="chem">Caustic Soda</span><span class="pct">1.5 – 2.5%</span></div>
-                    <div class="formula-line"><span class="chem">NaCl (Salt)</span><span class="pct">0.5 – 1.5%</span></div>
-                    <div class="formula-line"><span class="chem">Perfume &amp; Dye</span><span class="pct">0.1 – 0.3%</span></div>
-                    <div class="formula-line"><span class="chem">Preservatives</span><span class="pct">0.1 – 0.2%</span></div>
-                    <div class="formula-line" style="border-bottom: none; margin-top:4px; color:rgba(255,255,255,0.2); font-size:0.7rem;">
-                        <span>Water &amp; Chelators (q.s.)</span>
+                <div class="product-mockup">
+                    <div class="bottle-container">
+                        <div class="bottle-shape">
+                            <div class="label">
+                                <div class="brand">KG</div>
+                                <div class="product">Fluid Soap</div>
+                                <div class="tagline">Clean · Soft · Fresh</div>
+                                <div class="divider-line"></div>
+                                <div class="features">
+                                    <span class="highlight">Deep Cleansing</span> · Gentle on Hands<br />
+                                    Kills <span class="highlight">99.9%</span> of Germs
+                                </div>
+                                <div class="volume">1L</div>
+                                <div class="paraben">Paraben Free</div>
+                            </div>
+                        </div>
+                        <div class="bottle-cap"></div>
                     </div>
                 </div>
             </div>
@@ -1042,43 +1489,43 @@
     <!-- ═══════════ INGREDIENTS ═══════════ -->
     <section class="ingredients" id="ingredients">
         <div class="container">
-            <div class="text-center">
+            <div class="text-center reveal">
                 <span class="label-badge">Key actives</span>
                 <h2 class="section-title">Precision chemicals for <br />superior cleaning</h2>
                 <p class="section-sub mx-auto">Every component is selected for performance, stability, and cost-efficiency in high-volume production.</p>
             </div>
             <div class="ingredients-grid">
-                <div class="ingredient-card">
+                <div class="ingredient-card reveal" style="transition-delay: 0.1s;">
                     <span class="icon"><i class="fas fa-bezier-curve"></i></span>
                     <h4>LABSA</h4>
                     <span class="sub">Linear Alkyl Benzene Sulphonic Acid</span>
                     <p>Primary anionic surfactant. Provides excellent detergency, emulsification, and foam stability in hard water.</p>
                 </div>
-                <div class="ingredient-card">
+                <div class="ingredient-card reveal" style="transition-delay: 0.2s;">
                     <span class="icon"><i class="fas fa-bubble"></i></span>
                     <h4>SLES</h4>
                     <span class="sub">Sodium Lauryl Ether Sulphate</span>
                     <p>Secondary surfactant that boosts viscosity, produces rich foam, and enhances oil/ grease removal.</p>
                 </div>
-                <div class="ingredient-card">
+                <div class="ingredient-card reveal" style="transition-delay: 0.3s;">
                     <span class="icon"><i class="fas fa-vial"></i></span>
                     <h4>Caustic Soda</h4>
                     <span class="sub">NaOH (Sodium Hydroxide)</span>
                     <p>pH adjuster and neutralizer. Converts LABSA into active salt form and stabilizes the final blend.</p>
                 </div>
-                <div class="ingredient-card">
+                <div class="ingredient-card reveal" style="transition-delay: 0.4s;">
                     <span class="icon"><i class="fas fa-cube"></i></span>
                     <h4>Salt (NaCl)</h4>
                     <span class="sub">Sodium Chloride</span>
                     <p>Viscosity modifier. Thickens the liquid to the desired gel-like consistency without affecting clarity.</p>
                 </div>
-                <div class="ingredient-card">
+                <div class="ingredient-card reveal" style="transition-delay: 0.5s;">
                     <span class="icon"><i class="fas fa-spa"></i></span>
                     <h4>Perfume &amp; Dye</h4>
                     <span class="sub">Fragrance &amp; Colorants</span>
                     <p>Customizable sensory profile. Mask base odor and provide a pleasant, marketable scent and appearance.</p>
                 </div>
-                <div class="ingredient-card">
+                <div class="ingredient-card reveal" style="transition-delay: 0.6s;">
                     <span class="icon"><i class="fas fa-shield-alt"></i></span>
                     <h4>Additives</h4>
                     <span class="sub">Preservatives &amp; Chelators</span>
@@ -1088,17 +1535,105 @@
         </div>
     </section>
 
+    <!-- ═══════════ PRODUCT GALLERY — YOUR IMAGES ═══════════ -->
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <div class="text-center reveal">
+                <span class="label-badge">Product Gallery</span>
+                <h2 class="section-title">KG Fluid Soap — 1L</h2>
+                <p class="section-sub mx-auto">Real images of our product label, front and back.</p>
+            </div>
+            <div class="gallery-grid">
+                <!-- Image 1: Front Label (1.png) -->
+                <div class="gallery-item reveal" style="transition-delay:0.1s;">
+                    <img src="1.png" alt="KG Fluid Soap Front Label - 1L" />
+                    <div class="caption">Front Label — 1L</div>
+                </div>
+                <!-- Image 2: Back Label Description (2.png) -->
+                <div class="gallery-item reveal" style="transition-delay:0.2s;">
+                    <img src="2.png" alt="KG Fluid Soap Back Label Description" />
+                    <div class="caption">Back Label — Description</div>
+                </div>
+                <!-- Image 3: Back Label Ingredients & Barcode (3.png) -->
+                <div class="gallery-item reveal" style="transition-delay:0.3s;">
+                    <img src="3.png" alt="KG Fluid Soap Back Label Ingredients & Barcode" />
+                    <div class="caption">Back Label — Directions &amp; Ingredients</div>
+                </div>
+                <!-- Optional 4th: Lifestyle image (you can replace or remove) -->
+                <!-- <div class="gallery-item reveal" style="transition-delay:0.4s;">
+                    <img src="https://images.unsplash.com/photo-1583947215258-c5c8a6e81f6c?w=400&h=400&fit=crop&crop=center" alt="KG Fluid Soap in use" loading="lazy" style="height:auto; object-fit:cover;" />
+                    <div class="caption">Gentle on Hands — Daily Care</div>
+                </div>-->
+            </div> 
+        </div>
+    </section>
+
+    <!-- ═══════════ 3D BOTTLE SHOWCASE ═══════════ -->
+    <section class="bottle-3d-section" id="bottle3d">
+        <div class="container">
+            <div class="reveal-left">
+                <span class="label-badge">3D Experience</span>
+                <h2 class="section-title">Explore the <br />product in 3D</h2>
+                <p style="color: var(--gray-600); margin-top: 12px;">
+                    Rotating model of our 1L fluid soap bottle. The interactive 3D view lets you inspect
+                    the design from every angle. Built with Three.js for a modern, immersive feel.
+                </p>
+                <p style="color: var(--gray-600);">
+                    <i class="fas fa-cube" style="color: var(--gold);"></i> Drag to rotate · Scroll to zoom
+                </p>
+            </div>
+            <div class="reveal-right" id="bottle-3d-container"></div>
+        </div>
+    </section>
+
+    <!-- ═══════════ CONFIGURATOR ═══════════ -->
+    <section class="configurator" id="configurator">
+        <div class="container">
+            <div class="text-center reveal">
+                <span class="label-badge">Customize</span>
+                <h2 class="section-title">Adjust your formula</h2>
+                <p class="section-sub mx-auto">Move the sliders to see how the composition changes. Real-time feedback.</p>
+            </div>
+            <div class="reveal">
+                <div class="slider-group">
+                    <label>LABSA <span class="value" id="val-labsa">10%</span></label>
+                    <input type="range" id="slider-labsa" min="5" max="15" value="10" step="0.5" />
+                </div>
+                <div class="slider-group">
+                    <label>SLES (70%) <span class="value" id="val-sles">8%</span></label>
+                    <input type="range" id="slider-sles" min="4" max="12" value="8" step="0.5" />
+                </div>
+                <div class="slider-group">
+                    <label>Caustic Soda <span class="value" id="val-caustic">2.0%</span></label>
+                    <input type="range" id="slider-caustic" min="1.0" max="3.0" value="2.0" step="0.1" />
+                </div>
+                <div class="slider-group">
+                    <label>Salt (NaCl) <span class="value" id="val-salt">1.0%</span></label>
+                    <input type="range" id="slider-salt" min="0.5" max="2.0" value="1.0" step="0.1" />
+                </div>
+                <div class="slider-group">
+                    <label>Perfume &amp; Dye <span class="value" id="val-perfume">0.2%</span></label>
+                    <input type="range" id="slider-perfume" min="0.05" max="0.5" value="0.2" step="0.05" />
+                </div>
+                <div class="config-result" id="configResult">
+                    <strong>Current Formulation:</strong><br />
+                    LABSA: <span id="res-labsa">10.0%</span> · SLES: <span id="res-sles">8.0%</span> · Caustic: <span id="res-caustic">2.0%</span> · Salt: <span id="res-salt">1.0%</span> · Perfume: <span id="res-perfume">0.20%</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- ═══════════ FORMULATION ═══════════ -->
     <section class="formulation" id="formulation">
         <div class="container">
-            <div class="formulation-image">
+            <div class="formulation-image reveal-left">
                 <div class="big-icon"><i class="fas fa-microscope"></i></div>
                 <div class="chem-list">
                     H₂O · LABSA · SLES · NaOH · NaCl<br />
                     <span style="color: rgba(255,255,255,0.2);">+ perfume · dyes · preservatives</span>
                 </div>
             </div>
-            <div class="formulation-content">
+            <div class="formulation-content reveal-right">
                 <span class="label-badge">Manufacturing</span>
                 <h2 class="section-title">Consistent batch <br />formulation</h2>
                 <p>
@@ -1120,10 +1655,10 @@
         </div>
     </section>
 
-    <!-- ═══════════ LOCAL DISTRIBUTION (DEBREMARKOSE) ═══════════ -->
+    <!-- ═══════════ LOCAL DISTRIBUTION ═══════════ -->
     <section class="local" id="local">
         <div class="container">
-            <div class="local-content">
+            <div class="local-content reveal-left">
                 <span class="label-badge"><i class="fas fa-map-marker-alt"></i> Our base</span>
                 <h2 class="section-title">Serving Debremarkose <br />&amp; beyond</h2>
                 <p>
@@ -1142,7 +1677,7 @@
                     <span><i class="fas fa-handshake"></i> Trusted by Debremarkose Chemical Distribution</span>
                 </div>
             </div>
-            <div class="local-image">
+            <div class="local-image reveal-right">
                 <div class="icon"><i class="fas fa-warehouse"></i></div>
                 <h3>Debremarkose, Ethiopia</h3>
                 <p>Headquarters &amp; Distribution Center</p>
@@ -1153,31 +1688,41 @@
         </div>
     </section>
 
-    <!-- ═══════════ OWNERS / TEAM ═══════════ -->
+    <!-- ═══════════ OWNERS ═══════════ -->
     <section class="owners" id="owners">
         <div class="container">
-            <div class="text-center">
+            <div class="text-center reveal">
                 <span class="label-badge">Founders</span>
                 <h2 class="section-title">Meet the team behind <br />KG Industries</h2>
                 <p class="section-sub mx-auto">Driven by a commitment to quality, consistency, and customer satisfaction in every batch.</p>
             </div>
             <div class="owners-grid">
-                <div class="owner-card">
-                    <div class="avatar">KG</div>
+                <div class="owner-card reveal" style="transition-delay:0.1s;">
+                    <div class="avatar-wrapper" id="avatar-kg">
+                        <span id="avatar-text-kg">KG</span>
+                        <img id="avatar-img-kg" src="" alt="Kalkidan" style="display:none;" />
+                        <div class="overlay"><i class="fas fa-camera"></i></div>
+                        <input type="file" accept="image/*" id="upload-kg" />
+                    </div>
                     <h4>Kalkidan Getaneh</h4>
                     <div class="role">Co‑Founder · Technical Director</div>
                     <p><i class="fas fa-phone" style="color: var(--gold); margin-right:6px;"></i> 0967 859 515</p>
                     <p><i class="fas fa-envelope" style="color: var(--gold); margin-right:6px;"></i> kalkidangetaneh28@gmail.com</p>
                 </div>
-                <div class="owner-card">
-                    <div class="avatar">MS</div>
+                <div class="owner-card reveal" style="transition-delay:0.2s;">
+                    <div class="avatar-wrapper" id="avatar-ms">
+                        <span id="avatar-text-ms">MS</span>
+                        <img id="avatar-img-ms" src="" alt="Medhanit" style="display:none;" />
+                        <div class="overlay"><i class="fas fa-camera"></i></div>
+                        <input type="file" accept="image/*" id="upload-ms" />
+                    </div>
                     <h4>Medhanit Sewmehon</h4>
                     <div class="role">Co‑Founder · Operations</div>
                     <p><i class="fas fa-phone" style="color: var(--gold); margin-right:6px;"></i> 0948 277 903</p>
                     <p><i class="fas fa-envelope" style="color: var(--gold); margin-right:6px;"></i> medhanit@kgindustries.com</p>
                 </div>
             </div>
-            <div style="text-align:center; margin-top: 24px; padding: 20px; background: var(--gray-50); border-radius: var(--radius); border: 1px solid var(--gray-200); max-width: 600px; margin-left: auto; margin-right: auto;">
+            <div style="text-align:center; margin-top: 24px; padding: 20px; background: var(--gray-50); border-radius: var(--radius); border: 1px solid var(--border-color); max-width: 600px; margin-left: auto; margin-right: auto;" class="reveal">
                 <p style="font-size: 0.9rem; color: var(--gray-600);">
                     <i class="fas fa-phone-alt" style="color: var(--gold);"></i>
                     <strong style="color: var(--primary);">+251 967 859 515</strong>
@@ -1193,6 +1738,9 @@
                     <i class="fas fa-map-pin" style="color: var(--gold);"></i>
                     Debremarkose, Ethiopia
                 </p>
+                <p style="font-size: 0.75rem; color: var(--gray-600); margin-top: 12px;">
+                    <i class="fas fa-upload"></i> Click on the avatar to upload a photo
+                </p>
             </div>
         </div>
     </section>
@@ -1200,38 +1748,38 @@
     <!-- ═══════════ APPLICATIONS ═══════════ -->
     <section class="applications" id="applications">
         <div class="container">
-            <div class="text-center">
+            <div class="text-center reveal">
                 <span class="label-badge">End use</span>
                 <h2 class="section-title">Where it works best</h2>
                 <p class="section-sub mx-auto">Versatile formulation suitable for a wide range of commercial and institutional cleaning needs.</p>
             </div>
             <div class="app-grid">
-                <div class="app-item">
+                <div class="app-item reveal" style="transition-delay:0.1s;">
                     <div class="icon"><i class="fas fa-utensils"></i></div>
                     <h4>Dish Wash</h4>
                     <p>High grease-cutting power for manual dishwashing in restaurants, cafeterias, and hotels.</p>
                 </div>
-                <div class="app-item">
+                <div class="app-item reveal" style="transition-delay:0.2s;">
                     <div class="icon"><i class="fas fa-hand-sparkles"></i></div>
                     <h4>Hand Soap</h4>
                     <p>Mild enough for frequent hand washing in healthcare, food processing, and public facilities.</p>
                 </div>
-                <div class="app-item">
+                <div class="app-item reveal" style="transition-delay:0.3s;">
                     <div class="icon"><i class="fas fa-tshirt"></i></div>
                     <h4>Laundry Pre-Wash</h4>
                     <p>Effective stain remover and degreaser for heavy-duty laundry and industrial linens.</p>
                 </div>
-                <div class="app-item">
+                <div class="app-item reveal" style="transition-delay:0.4s;">
                     <div class="icon"><i class="fas fa-oil-can"></i></div>
                     <h4>Degreaser</h4>
                     <p>Engineered to cut through kitchen grease, machine oil, and workshop grime when diluted.</p>
                 </div>
-                <div class="app-item">
+                <div class="app-item reveal" style="transition-delay:0.5s;">
                     <div class="icon"><i class="fas fa-truck"></i></div>
                     <h4>Bulk Supply</h4>
                     <p>Available in IBC totes, drums, and custom packaging for institutional and janitorial channels.</p>
                 </div>
-                <div class="app-item">
+                <div class="app-item reveal" style="transition-delay:0.6s;">
                     <div class="icon"><i class="fas fa-flask"></i></div>
                     <h4>Custom Formulation</h4>
                     <p>Adjust perfume, dye, viscosity, or active levels to meet your specific brand or regional requirements.</p>
@@ -1240,29 +1788,29 @@
         </div>
     </section>
 
-    <!-- ═══════════ TESTIMONIALS (with Debremarkose focus) ═══════════ -->
+    <!-- ═══════════ TESTIMONIALS ═══════════ -->
     <section class="testimonials" id="testimonials">
         <div class="container">
-            <div class="text-center">
+            <div class="text-center reveal">
                 <span class="label-badge">Trusted locally</span>
                 <h2 class="section-title">What our partners in <br />Debremarkose say</h2>
                 <p class="section-sub mx-auto">We are proud to be a preferred supplier for chemical distributors and manufacturers in the region.</p>
             </div>
             <div class="testi-grid">
-                <div class="testi-card">
+                <div class="testi-card reveal" style="transition-delay:0.1s;">
                     <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
                     <blockquote>“KG Industries delivers consistently high-quality soap base. Their LABSA/SLES blend is perfect for our local dishwash brand.”</blockquote>
                     <div class="author">— Debremarkose Chemical Distribution</div>
                     <div class="location"><i class="fas fa-map-pin"></i> Debremarkose, Ethiopia</div>
                 </div>
-                <div class="testi-card">
+                <div class="testi-card reveal" style="transition-delay:0.2s;">
                     <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
                     <blockquote>“Reliable supply, competitive pricing, and excellent technical support. We've been using their formulation for over two years.”</blockquote>
                     <div class="author">— Leila K., Plant Manager</div>
                     <div class="title">Apex Hygiene Solutions</div>
                     <div class="location"><i class="fas fa-map-pin"></i> Debremarkose</div>
                 </div>
-                <div class="testi-card">
+                <div class="testi-card reveal" style="transition-delay:0.3s;">
                     <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
                     <blockquote>“Their team helped us adjust the viscosity for our tropical climate. Fast response and always professional.”</blockquote>
                     <div class="author">— Raj S., R&D Director</div>
@@ -1304,7 +1852,7 @@
         <div class="container">
             <div class="footer-brand">
                 <a href="#" class="logo">
-                    <span class="kg">KG</span><span class="suffix">Industries</span>
+                    <span class="kg">KG</span><span class="suffix">Fluid Soap</span>
                 </a>
                 <p>Industrial fluid soap concentrates. LABSA, SLES, caustic-based formulas for commercial cleaning.</p>
                 <div class="owners-credit">
@@ -1344,53 +1892,381 @@
         </div>
         <div class="container">
             <div class="footer-bottom">
-                &copy; 2026 KG Industries — Debremarkose, Ethiopia. Founded by Kalkidan Getaneh &amp; Medhanit Sewmehon.
+                &copy; 2026 KG Fluid Soap — Debremarkose, Ethiopia. Founded by Kalkidan Getaneh &amp; Medhanit Sewmehon.
             </div>
         </div>
     </footer>
 
+    <!-- ═══════════ BACK TO TOP ═══════════ -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
     <!-- ═══════════ JAVASCRIPT ═══════════ -->
-    <script>
-        (function() {
-            'use strict';
-            const header = document.getElementById('header');
-            window.addEventListener('scroll', () => {
-                if (window.pageYOffset > 60) {
-                    header.classList.add('scrolled');
-                } else {
-                    header.classList.remove('scrolled');
+    <script type="module">
+        // ─── IMPORTS ───
+        import * as THREE from 'three';
+        import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.152.0/examples/jsm/controls/OrbitControls.js';
+
+        // ─── 1. HERO 3D BACKGROUND (molecules) ───
+        const heroContainer = document.getElementById('hero-3d-bg');
+        if (heroContainer) {
+            const scene = new THREE.Scene();
+            scene.background = null;
+
+            const camera = new THREE.PerspectiveCamera(45, heroContainer.clientWidth / heroContainer.clientHeight, 0.1, 1000);
+            camera.position.set(0, 1, 8);
+            const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setSize(heroContainer.clientWidth, heroContainer.clientHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            heroContainer.appendChild(renderer.domElement);
+
+            const ambientLight = new THREE.AmbientLight(0x404060);
+            scene.add(ambientLight);
+            const dirLight = new THREE.DirectionalLight(0xffffff, 1);
+            dirLight.position.set(1, 2, 1);
+            scene.add(dirLight);
+            const backLight = new THREE.DirectionalLight(0x8888ff, 0.5);
+            backLight.position.set(-1, -1, -1);
+            scene.add(backLight);
+
+            const moleculeGroup = new THREE.Group();
+            const colors = [0xd4a84b, 0x00a3c4, 0x6ab04c, 0xf0932b, 0xeb4d4b];
+            const numAtoms = 30;
+            for (let i = 0; i < numAtoms; i++) {
+                const size = 0.08 + Math.random() * 0.2;
+                const geometry = new THREE.SphereGeometry(size, 16, 16);
+                const material = new THREE.MeshStandardMaterial({
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    transparent: true,
+                    opacity: 0.3 + Math.random() * 0.4,
+                    roughness: 0.3,
+                    metalness: 0.1,
+                });
+                const sphere = new THREE.Mesh(geometry, material);
+                const radius = 1.5 + Math.random() * 1.5;
+                const theta = Math.random() * Math.PI * 2;
+                const phi = Math.acos(2 * Math.random() - 1);
+                sphere.position.set(
+                    radius * Math.sin(phi) * Math.cos(theta),
+                    radius * Math.sin(phi) * Math.sin(theta),
+                    radius * Math.cos(phi)
+                );
+                moleculeGroup.add(sphere);
+            }
+            const bondMaterial = new THREE.LineBasicMaterial({ color: 0x88aaff, transparent: true, opacity: 0.15 });
+            for (let i = 0; i < numAtoms * 0.6; i++) {
+                const a = Math.floor(Math.random() * numAtoms);
+                let b = Math.floor(Math.random() * numAtoms);
+                while (b === a) b = Math.floor(Math.random() * numAtoms);
+                const posA = moleculeGroup.children[a].position;
+                const posB = moleculeGroup.children[b].position;
+                const points = [posA.clone(), posB.clone()];
+                const geometry = new THREE.BufferGeometry().setFromPoints(points);
+                const line = new THREE.Line(geometry, bondMaterial);
+                moleculeGroup.add(line);
+            }
+            scene.add(moleculeGroup);
+
+            window.addEventListener('resize', () => {
+                const w = heroContainer.clientWidth;
+                const h = heroContainer.clientHeight;
+                camera.aspect = w / h;
+                camera.updateProjectionMatrix();
+                renderer.setSize(w, h);
+            });
+
+            function animateHero() {
+                requestAnimationFrame(animateHero);
+                moleculeGroup.rotation.y += 0.0015;
+                moleculeGroup.rotation.x += 0.0005;
+                renderer.render(scene, camera);
+            }
+            animateHero();
+        }
+
+        // ─── 2. 3D BOTTLE SECTION ───
+        const bottleContainer = document.getElementById('bottle-3d-container');
+        if (bottleContainer) {
+            const scene = new THREE.Scene();
+            scene.background = null;
+
+            const camera = new THREE.PerspectiveCamera(45, bottleContainer.clientWidth / bottleContainer.clientHeight, 0.1, 100);
+            camera.position.set(3, 2, 5);
+            const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setSize(bottleContainer.clientWidth, bottleContainer.clientHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            bottleContainer.appendChild(renderer.domElement);
+
+            const controls = new OrbitControls(camera, renderer.domElement);
+            controls.enableDamping = true;
+            controls.dampingFactor = 0.05;
+            controls.autoRotate = true;
+            controls.autoRotateSpeed = 2.0;
+            controls.enableZoom = true;
+            controls.enablePan = false;
+            controls.target.set(0, 0.5, 0);
+            controls.update();
+
+            const ambientLight = new THREE.AmbientLight(0x404060);
+            scene.add(ambientLight);
+            const dirLight = new THREE.DirectionalLight(0xffffff, 1);
+            dirLight.position.set(2, 3, 2);
+            scene.add(dirLight);
+            const fillLight = new THREE.DirectionalLight(0xffeedd, 0.5);
+            fillLight.position.set(-2, 1, -2);
+            scene.add(fillLight);
+            const backLight = new THREE.DirectionalLight(0x4488ff, 0.3);
+            backLight.position.set(0, 0, -3);
+            scene.add(backLight);
+
+            const bottleGroup = new THREE.Group();
+            const bodyGeom = new THREE.CylinderGeometry(1.0, 1.0, 2.2, 32);
+            const bodyMat = new THREE.MeshPhysicalMaterial({
+                color: 0x88ccdd,
+                transparent: true,
+                opacity: 0.35,
+                roughness: 0.1,
+                metalness: 0.0,
+                clearcoat: 0.3,
+                clearcoatRoughness: 0.2,
+                envMapIntensity: 0.6,
+            });
+            const body = new THREE.Mesh(bodyGeom, bodyMat);
+            body.position.y = 1.1;
+            bottleGroup.add(body);
+
+            const capGeom = new THREE.CylinderGeometry(0.9, 0.9, 0.3, 32);
+            const capMat = new THREE.MeshPhysicalMaterial({
+                color: 0xd4a84b,
+                roughness: 0.2,
+                metalness: 0.4,
+                clearcoat: 0.2,
+            });
+            const cap = new THREE.Mesh(capGeom, capMat);
+            cap.position.y = 2.4;
+            bottleGroup.add(cap);
+
+            const neckGeom = new THREE.CylinderGeometry(0.7, 0.9, 0.3, 32);
+            const neckMat = new THREE.MeshPhysicalMaterial({
+                color: 0x88ccdd,
+                transparent: true,
+                opacity: 0.3,
+                roughness: 0.1,
+                metalness: 0.0,
+            });
+            const neck = new THREE.Mesh(neckGeom, neckMat);
+            neck.position.y = 2.1;
+            bottleGroup.add(neck);
+
+            const liquidGeom = new THREE.CylinderGeometry(0.85, 0.85, 1.8, 32);
+            const liquidMat = new THREE.MeshPhysicalMaterial({
+                color: 0xd4a84b,
+                transparent: true,
+                opacity: 0.25,
+                roughness: 0.2,
+                metalness: 0.0,
+            });
+            const liquid = new THREE.Mesh(liquidGeom, liquidMat);
+            liquid.position.y = 1.0;
+            bottleGroup.add(liquid);
+
+            const labelGeom = new THREE.CylinderGeometry(1.05, 1.05, 0.4, 32, 1, true);
+            const labelMat = new THREE.MeshStandardMaterial({
+                color: 0xd4a84b,
+                roughness: 0.6,
+                metalness: 0.1,
+                side: THREE.DoubleSide,
+                transparent: true,
+                opacity: 0.3,
+            });
+            const label = new THREE.Mesh(labelGeom, labelMat);
+            label.position.y = 1.2;
+            bottleGroup.add(label);
+
+            scene.add(bottleGroup);
+
+            window.addEventListener('resize', () => {
+                const w = bottleContainer.clientWidth;
+                const h = bottleContainer.clientHeight;
+                camera.aspect = w / h;
+                camera.updateProjectionMatrix();
+                renderer.setSize(w, h);
+            });
+
+            function animateBottle() {
+                requestAnimationFrame(animateBottle);
+                controls.update();
+                renderer.render(scene, camera);
+            }
+            animateBottle();
+        }
+
+        // ─── 3. SCROLL REVEAL ───
+        const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
                 }
             });
+        }, { threshold: 0.15 });
 
-            const hamburger = document.getElementById('hamburger');
-            const navLinks = document.getElementById('navLinks');
-            hamburger.addEventListener('click', () => {
-                hamburger.classList.toggle('active');
-                navLinks.classList.toggle('open');
-            });
-            document.querySelectorAll('.nav-links a').forEach(link => {
-                link.addEventListener('click', () => {
-                    hamburger.classList.remove('active');
-                    navLinks.classList.remove('open');
-                });
-            });
+        revealElements.forEach(el => revealObserver.observe(el));
 
-            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-                anchor.addEventListener('click', function(e) {
-                    const targetId = this.getAttribute('href');
-                    if (targetId === '#') return;
-                    const target = document.querySelector(targetId);
-                    if (target) {
-                        e.preventDefault();
-                        window.scrollTo({
-                            top: target.getBoundingClientRect().top + window.pageYOffset - 80,
-                            behavior: 'smooth'
-                        });
-                    }
-                });
+        // ─── 4. COUNTER ANIMATION ───
+        const counters = document.querySelectorAll('.counter');
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = parseInt(entry.target.getAttribute('data-target'));
+                    let current = 0;
+                    const increment = Math.ceil(target / 60);
+                    const timer = setInterval(() => {
+                        current += increment;
+                        if (current >= target) {
+                            current = target;
+                            clearInterval(timer);
+                        }
+                        entry.target.textContent = current;
+                    }, 20);
+                    counterObserver.unobserve(entry.target);
+                }
             });
-        })();
+        }, { threshold: 0.5 });
+
+        counters.forEach(c => counterObserver.observe(c));
+
+        // ─── 5. CONFIGURATOR SLIDERS ───
+        const sliders = {
+            labsa: { el: document.getElementById('slider-labsa'), val: document.getElementById('val-labsa'), res: document.getElementById('res-labsa') },
+            sles: { el: document.getElementById('slider-sles'), val: document.getElementById('val-sles'), res: document.getElementById('res-sles') },
+            caustic: { el: document.getElementById('slider-caustic'), val: document.getElementById('val-caustic'), res: document.getElementById('res-caustic') },
+            salt: { el: document.getElementById('slider-salt'), val: document.getElementById('val-salt'), res: document.getElementById('res-salt') },
+            perfume: { el: document.getElementById('slider-perfume'), val: document.getElementById('val-perfume'), res: document.getElementById('res-perfume') },
+        };
+
+        function updateConfig() {
+            for (const [key, obj] of Object.entries(sliders)) {
+                const value = obj.el.value;
+                const display = key === 'perfume' ? parseFloat(value).toFixed(2) : parseFloat(value).toFixed(1);
+                obj.val.textContent = value + '%';
+                obj.res.textContent = display + '%';
+            }
+        }
+
+        for (const [key, obj] of Object.entries(sliders)) {
+            obj.el.addEventListener('input', updateConfig);
+        }
+        updateConfig();
+
+        // ─── 6. DARK MODE TOGGLE ───
+        const themeToggle = document.getElementById('themeToggle');
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        if (currentTheme === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+        }
+        themeToggle.addEventListener('click', () => {
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            if (isDark) {
+                document.documentElement.removeAttribute('data-theme');
+                localStorage.setItem('theme', 'light');
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            }
+        });
+
+        // ─── 7. BACK TO TOP ───
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 400) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // ─── 8. HEADER SCROLL EFFECT ───
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 60) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // ─── 9. MOBILE HAMBURGER ───
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('open');
+        });
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('open');
+            });
+        });
+
+        // ─── 10. SMOOTH SCROLL FOR ANCHOR LINKS ───
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                const target = document.querySelector(targetId);
+                if (target) {
+                    e.preventDefault();
+                    window.scrollTo({
+                        top: target.getBoundingClientRect().top + window.pageYOffset - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // ─── 11. OWNER PHOTO UPLOAD ───
+        const uploadKg = document.getElementById('upload-kg');
+        const avatarKg = document.getElementById('avatar-kg');
+        const imgKg = document.getElementById('avatar-img-kg');
+        const textKg = document.getElementById('avatar-text-kg');
+        uploadKg.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(ev) {
+                    imgKg.src = ev.target.result;
+                    imgKg.style.display = 'block';
+                    textKg.style.display = 'none';
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        const uploadMs = document.getElementById('upload-ms');
+        const avatarMs = document.getElementById('avatar-ms');
+        const imgMs = document.getElementById('avatar-img-ms');
+        const textMs = document.getElementById('avatar-text-ms');
+        uploadMs.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(ev) {
+                    imgMs.src = ev.target.result;
+                    imgMs.style.display = 'block';
+                    textMs.style.display = 'none';
+                };
+                reader.readAsDataURL(file);
+            }
+        });
     </script>
-
 </body>
 </html>
